@@ -32,7 +32,7 @@ export const Main = () => {
 
   const displayedBooks = showAllBooks
     ? filteredBooks
-    : filteredBooks.slice(0, 3);
+    : filteredBooks.slice(0, 6);
 
   const isSearching = query.trim().length > 0;
 
@@ -48,7 +48,9 @@ export const Main = () => {
           <br />
           되지 않도록.
         </h1>
-        <p className="text-gray-500 md:text-lg">복잡한 세상을 '이해할 수 있는 언어'로</p>
+        <p className="text-gray-500 md:text-lg">
+          복잡한 세상을 '이해할 수 있는 언어'로
+        </p>
       </div>
 
       {/* 검색바 */}
