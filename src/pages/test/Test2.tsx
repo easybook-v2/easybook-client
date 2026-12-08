@@ -8,7 +8,7 @@ export const Test2 = () => {
   useEffect(() => {
     const timer = setTimeout(() => {
       if (id) {
-        navigate(`/read/${id}/1`);
+        navigate(`/read/${id}/1`, { replace: true });
       }
     }, 2500);
     return () => clearTimeout(timer);

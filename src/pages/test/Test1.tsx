@@ -2,6 +2,7 @@ import { useState } from "react";
 import { usePostWordAssessment } from "../../hooks";
 import type { IWordAssessmentRequest } from "../../apis/postWordAssessment";
 import { useNavigate, useParams } from "react-router-dom";
+import { BackButton } from "../../components";
 
 type Word = {
   word: string;
@@ -53,7 +54,11 @@ export const Test1 = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-6 py-12">
+    <div className="relative min-h-screen bg-white flex items-center justify-center px-6 py-12">
+      <BackButton
+        to={id ? `/detail/${id}` : undefined}
+        className="absolute left-4 top-4"
+      />
       <div className="w-full max-w-lg">
         {/* 제목 */}
         <div className="mb-12">
