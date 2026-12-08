@@ -32,27 +32,3 @@ jobs:
 
       - name: Lint
         run: yarn lint
-
-      - name: easybook CI Discord Notification (success)
-        if: ${{ success() }}
-        uses: sarisia/actions-status-discord@v1
-        with:
-          webhook: ${{ secrets.EASYBOOK_FRONT_WEBHOOK }}
-          title: "✅ easybook-CI Success! ✅"
-          status: ${{ job.status }}
-          description: "ㅉㅆ 성공~"
-          color: 65280
-          url: "https://github.com/sarisia/actions-status-discord"
-          username: "easybook-bot"
-
-      - name: easybook CI Discord Notification (failure)
-        if: ${{ failure() }}
-        uses: sarisia/actions-status-discord@v1
-        with:
-          webhook: ${{ secrets.EASYBOOK_FRONT_WEBHOOK }}
-          title: "❗️ easybook-CI Fail! ❗️"
-          status: ${{ job.status }}
-          description: "실패 아으!@@"
-          color: 16711680
-          url: "https://github.com/sarisia/actions-status-discord"
-          username: "easybook-bot"
