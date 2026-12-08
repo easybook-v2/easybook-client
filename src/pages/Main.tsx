@@ -2,6 +2,7 @@ import { useState } from "react";
 import {
   SearchBar,
   CategoryTags,
+  BookCarousel,
   LoadingContent,
   ErrorContent,
 } from "../components";
@@ -41,7 +42,7 @@ export const Main = () => {
   if (error) return <ErrorContent error={error} />;
 
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-5xl bg-white px-6 py-8 pb-20">
+    <div className="mx-auto w-full max-w-5xl bg-white px-6 pb-12 pt-8">
       <div className="mb-6">
         <h1 className="mb-2 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
           단어 하나가 장벽이
@@ -104,30 +105,11 @@ export const Main = () => {
             ))}
           </div>
         ) : (
-          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide md:gap-6">
-            {displayedBooks.map((book) => (
-              <div
-                key={book.id}
-                className="w-32 shrink-0 cursor-pointer transition-transform hover:scale-105 sm:w-36 md:w-40"
-                onClick={() => navigate(`/detail/${book.id}`)}
-              >
-                <img
-                  src={
-                    isValidImageUrl(book.imageUrl) ? book.imageUrl : noImgIcon
-                  }
-                  alt={book.title}
-                  className="aspect-[2/3] w-full rounded-lg object-cover shadow-md mb-2"
-                  onError={(e) => {
-                    e.currentTarget.src = noImgIcon;
-                  }}
-                />
-                <h3 className="font-semibold text-sm line-clamp-2 mb-1">
-                  {book.title}
-                </h3>
-                <p className="text-xs text-gray-600">{book.author}</p>
-              </div>
-            ))}
-          </div>
+          <BookCarousel
+            books={displayedBooks}
+            fallbackImage={noImgIcon}
+            onSelect={(id) => navigate(`/detail/${id}`)}
+          />
         )}
       </div>
     </div>

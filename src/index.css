@@ -48,3 +48,12 @@
   font-weight: 400;
   font-style: normal;
 }
+
+/* 스크롤바 숨김 (캐러셀) */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
