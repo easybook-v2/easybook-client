@@ -27,7 +27,7 @@ export const Main = () => {
   const filteredBooks = allBooks.filter(
     (book) =>
       book.title.toLowerCase().includes(query.toLowerCase()) ||
-      book.author.toLowerCase().includes(query.toLowerCase())
+      book.author.toLowerCase().includes(query.toLowerCase()),
   );
 
   const displayedBooks = showAllBooks
@@ -41,14 +41,14 @@ export const Main = () => {
   if (error) return <ErrorContent error={error} />;
 
   return (
-    <div className="min-h-screen bg-white px-6 py-8 pb-20">
+    <div className="mx-auto min-h-dvh w-full max-w-5xl bg-white px-6 py-8 pb-20">
       <div className="mb-6">
-        <h1 className="text-4xl font-bold leading-tight mb-2">
+        <h1 className="mb-2 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl">
           단어 하나가 장벽이
           <br />
           되지 않도록.
         </h1>
-        <p className="text-gray-500">복잡한 세상을 '이해할 수 있는 언어'로</p>
+        <p className="text-gray-500 md:text-lg">복잡한 세상을 '이해할 수 있는 언어'로</p>
       </div>
 
       {/* 검색바 */}
@@ -80,7 +80,7 @@ export const Main = () => {
             검색 결과가 없습니다.
           </p>
         ) : showAllBooks ? (
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 md:gap-6 lg:grid-cols-6">
             {displayedBooks.map((book) => (
               <div key={book.id} className="flex flex-col">
                 <img
@@ -88,7 +88,7 @@ export const Main = () => {
                     isValidImageUrl(book.imageUrl) ? book.imageUrl : noImgIcon
                   }
                   alt={book.title}
-                  className="w-full h-48 object-cover rounded-lg shadow-md mb-2 hover:shadow-lg transition-shadow"
+                  className="aspect-[2/3] w-full cursor-pointer rounded-lg object-cover shadow-md mb-2 transition-shadow hover:shadow-lg"
                   onError={(e) => {
                     e.currentTarget.src = noImgIcon;
                   }}
@@ -102,11 +102,11 @@ export const Main = () => {
             ))}
           </div>
         ) : (
-          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
+          <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide md:gap-6">
             {displayedBooks.map((book) => (
               <div
                 key={book.id}
-                className=" w-32 hover:scale-105 transition-transform"
+                className="w-32 shrink-0 cursor-pointer transition-transform hover:scale-105 sm:w-36 md:w-40"
                 onClick={() => navigate(`/detail/${book.id}`)}
               >
                 <img
@@ -114,7 +114,7 @@ export const Main = () => {
                     isValidImageUrl(book.imageUrl) ? book.imageUrl : noImgIcon
                   }
                   alt={book.title}
-                  className="w-32 h-48 object-cover rounded-lg shadow-md mb-2"
+                  className="aspect-[2/3] w-full rounded-lg object-cover shadow-md mb-2"
                   onError={(e) => {
                     e.currentTarget.src = noImgIcon;
                   }}

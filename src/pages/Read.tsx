@@ -31,7 +31,7 @@ const ReadContent = memo(function ReadContent({
       </div>
 
       <div className="flex-1 overflow-y-auto px-2">
-        <div className="space-y-6 text-[17px] leading-9 text-slate-900/90">
+        <div className="space-y-6 text-[17px] leading-9 text-slate-900/90 md:text-lg md:leading-10">
           <p>{content}</p>
         </div>
       </div>
@@ -150,7 +150,7 @@ export default function Read() {
   }, [navigate, page, id, data]);
 
   return (
-    <div className="h-screen w-full overflow-hidden">
+    <div className="h-[calc(100dvh-53px)] w-full overflow-hidden">
       <style>{`
         @keyframes fadeIn {
           from {
@@ -195,7 +195,7 @@ export default function Read() {
           swipeDirection === "left" ? "animate-slideOutLeft" : ""
         } ${swipeDirection === "right" ? "animate-slideOutRight" : ""}`}
       >
-        <div className="flex-1 flex flex-col min-h-0">
+        <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col">
           <ReadContent
             title={data?.title}
             author={book?.author}
@@ -205,7 +205,7 @@ export default function Read() {
           />
         </div>
 
-        <div className="mt-auto pt-6 border-t border-slate-300/60 animate-fadeIn">
+        <div className="mx-auto mt-auto w-full max-w-2xl border-t border-slate-300/60 pt-6 animate-fadeIn">
           <div className="space-y-3">
             <div className="text-lg font-semibold text-slate-800">난이도</div>
             <div className="flex items-center justify-between text-sm text-slate-700">

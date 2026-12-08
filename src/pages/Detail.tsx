@@ -22,10 +22,10 @@ export default function Detail() {
   return (
     <div>
       <Header />
-      <section className="px-4">
+      <section className="mx-auto w-full max-w-2xl px-4 pb-12 sm:px-6">
         <div className="flex justify-center mt-16 flex-col items-center">
           <img
-            className="w-[120px] h-[180px]"
+            className="aspect-[2/3] w-32 rounded-md object-cover shadow-md sm:w-40"
             src={isValidImageUrl(data?.imageUrl) ? data?.imageUrl : noImgIcon}
             alt={data?.title}
           />

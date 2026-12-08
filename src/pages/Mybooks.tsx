@@ -18,21 +18,21 @@ export const MyBooks = () => {
   if (error) return <ErrorContent error={error} />;
 
   return (
-    <div className="min-h-screen bg-white px-6 py-6">
+    <div className="mx-auto min-h-dvh w-full max-w-5xl bg-white px-6 py-6">
       <h1 className="text-2xl font-bold mb-6">내 책 목록</h1>
 
-      <div className="space-y-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {allBooks.map((book) => (
           <div
             key={book.id}
-            className="flex gap-4 pb-4 border-gray-100 last:border-0"
+            className="flex cursor-pointer gap-4 pb-4"
             onClick={() => navigate(`/detail/${book.id}`)}
           >
             {/* 책 표지 */}
             <img
               src={isValidImageUrl(book.imageUrl) ? book.imageUrl : noImgIcon}
               alt={book.title}
-              className="w-24 h-36 object-cover rounded shadow-md"
+              className="aspect-[2/3] w-24 shrink-0 rounded object-cover shadow-md"
               onError={(e) => {
                 e.currentTarget.src = noImgIcon;
               }}
