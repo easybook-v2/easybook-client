@@ -1,7 +1,7 @@
 {
   "name": "EasyBook",
   "short_name": "EasyBook",
-  "description": "EasyBook Progressive Web App",
+  "description": "레벨에 맞춰 읽는 쉬운 독서 앱, 이지북",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#ffffff",

@@ -13,7 +13,7 @@ export default defineConfig({
       manifest: {
         name: "easybook",
         short_name: "easybook",
-        description: "easybook Progressive Web App",
+        description: "레벨에 맞춰 읽는 쉬운 독서 앱, 이지북",
         theme_color: "#111827",
         background_color: "#ffffff",
         display: "standalone",
