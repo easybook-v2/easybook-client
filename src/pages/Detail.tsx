@@ -1,5 +1,5 @@
 import { useParams, useNavigate } from "react-router";
-import { Header } from "../components";
+import { BackButton, Header } from "../components";
 import { useGetBook } from "../model/useGetBook";
 import Button from "../components/Button";
 import { noImgIcon } from "../assets";
@@ -23,7 +23,8 @@ export default function Detail() {
     <div>
       <Header />
       <section className="mx-auto w-full max-w-2xl px-4 pb-12 sm:px-6">
-        <div className="flex justify-center mt-16 flex-col items-center">
+        <BackButton className="-ml-2 mt-3" />
+        <div className="flex justify-center mt-4 flex-col items-center">
           <img
             className="aspect-[2/3] w-32 rounded-md object-cover shadow-md sm:w-40"
             src={isValidImageUrl(data?.imageUrl) ? data?.imageUrl : noImgIcon}

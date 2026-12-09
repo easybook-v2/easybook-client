@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, memo } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useGetRead } from "../model/useGetRead";
 import { useGetBook } from "../model/useGetBook";
+import { BackButton } from "../components";
 
 const SWIPE_THRESHOLD_PX = 80;
 
@@ -195,6 +196,11 @@ export default function Read() {
           swipeDirection === "left" ? "animate-slideOutLeft" : ""
         } ${swipeDirection === "right" ? "animate-slideOutRight" : ""}`}
       >
+        {/* 쪽 이동이 기록에 쌓이므로 책 상세로 바로 돌아간다 */}
+        <div className="mx-auto w-full max-w-2xl">
+          <BackButton to={`/detail/${id}`} className="-ml-2 -mt-3" />
+        </div>
+
         <div className="mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col">
           <ReadContent
             title={data?.title}

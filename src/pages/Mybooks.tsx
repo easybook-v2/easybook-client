@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { noImgIcon } from "../assets";
-import { ErrorContent, LoadingContent } from "../components";
+import { BackButton, ErrorContent, LoadingContent } from "../components";
 import { useGetAllBooks } from "../hooks/useGetAllBooks";
 
 export const MyBooks = () => {
@@ -19,6 +19,7 @@ export const MyBooks = () => {
 
   return (
     <div className="mx-auto min-h-dvh w-full max-w-5xl bg-white px-6 py-6">
+      <BackButton className="-ml-2 mb-2" />
       <h1 className="text-2xl font-bold mb-6">내 책 목록</h1>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
