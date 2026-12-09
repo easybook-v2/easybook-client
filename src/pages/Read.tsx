@@ -9,6 +9,7 @@ import {
   MIN_READING_LEVEL,
   getSavedReadingLevel,
 } from "../lib/readingLevel";
+import { recordReadingStart } from "../lib/readingHistory";
 
 const SWIPE_THRESHOLD_PX = 80;
 
@@ -121,6 +122,11 @@ export default function Read() {
   const { data: book } = useGetBook(id);
 
   const navigate = useNavigate();
+
+  // 내 책 목록에 "읽은 책"으로 남긴다 (이미 있으면 처음 시작한 시각 유지)
+  useEffect(() => {
+    recordReadingStart(Number(id));
+  }, [id]);
 
   useEffect(() => {
     let touchStartX = 0;
