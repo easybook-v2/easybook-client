@@ -18,7 +18,7 @@ const isValidImageUrl = (url?: string | null): url is string =>
 
 // 화면 폭별로 한 번에 보이는 책 수(2/3/4/5권)에 맞춰 카드 폭을 계산한다.
 // gap: 1rem(기본) / 1.5rem(md 이상)
-const CARD_BASIS =
+export const CARD_BASIS =
   "basis-[calc((100%_-_1rem)/2)] sm:basis-[calc((100%_-_2rem)/3)] md:basis-[calc((100%_-_4.5rem)/4)] lg:basis-[calc((100%_-_6rem)/5)]";
 
 const ArrowButton = ({
