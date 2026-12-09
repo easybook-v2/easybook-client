@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams, useNavigate } from "react-router";
-import { BackButton, Header } from "../components";
+import { Header, PageTopBar, Spinner } from "../components";
 import { bookWordsQueryOptions } from "../hooks";
 import { useGetBook } from "../model/useGetBook";
 import Button from "../components/Button";
@@ -34,9 +34,9 @@ export default function Detail() {
   return (
     <div>
       <Header />
+      <PageTopBar />
       <section className="mx-auto w-full max-w-2xl px-4 pb-12 sm:px-6">
-        <BackButton className="sticky top-[var(--header-height)] z-20 bg-white/90 shadow-sm -ml-2 mt-3" />
-        <div className="flex justify-center mt-4 flex-col items-center">
+        <div className="flex justify-center flex-col items-center">
           <img
             className="aspect-[2/3] w-32 rounded-md object-cover shadow-md sm:w-40"
             src={isValidImageUrl(data?.imageUrl) ? data?.imageUrl : noImgIcon}
@@ -47,7 +47,14 @@ export default function Detail() {
             <small className="text-[12px]">{data?.author}</small>
           </div>
           <Button onClick={handleClick} disabled={isLoadingWords}>
-            {isLoadingWords ? "단어를 불러오는 중..." : "읽기"}
+            {isLoadingWords ? (
+              <span className="inline-flex items-center justify-center gap-2">
+                <Spinner size={22} className="text-white" />
+                단어를 불러오는 중...
+              </span>
+            ) : (
+              "읽기"
+            )}
           </Button>
         </div>
         <hr className="my-6 border-t border-gray-200" />

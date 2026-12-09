@@ -1,25 +1,26 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useGetRead } from "../model/useGetRead";
 import { useGetBook } from "../model/useGetBook";
-import {
-  BackButton,
-  LevelPanel,
-  ReadContent,
-} from "../components";
+import { LevelPanel, PageTopBar, ReadContent, ReadTitle } from "../components";
 import { useLevelPanelVisibility, usePageSwipe } from "../hooks";
 import {
   DEFAULT_READING_LEVEL,
   getSavedReadingLevel,
 } from "../lib/readingLevel";
-import { recordReadingStart } from "../lib/readingHistory";
+import {
+  getReadingPercent,
+  recordReadingFinish,
+  recordReadingPage,
+  recordReadingStart,
+} from "../lib/readingHistory";
 
 export default function Read() {
   const { id, page } = useParams<{ id: string; page: string }>();
   // 레벨 테스트 결과가 있으면 그 난이도로 시작한다
   const [recommendedLevel] = useState<number | null>(getSavedReadingLevel);
   const [level, setLevel] = useState<number>(
-    recommendedLevel ?? DEFAULT_READING_LEVEL
+    recommendedLevel ?? DEFAULT_READING_LEVEL,
   );
 
   const { data } = useGetRead(Number(page), level, id);
@@ -34,36 +35,63 @@ export default function Read() {
     recordReadingStart(Number(id));
   }, [id]);
 
+  // 지금 보이는 데이터가 요청한 쪽일 때만 믿는다 (쪽을 넘기는 중에는 이전 쪽일 수 있다)
+  const currentPage = data?.page === Number(page) ? data.page : undefined;
+  const isLastPage =
+    currentPage !== undefined && currentPage === data?.totalPage;
+
+  useEffect(() => {
+    if (currentPage !== undefined) recordReadingPage(Number(id), currentPage);
+  }, [id, currentPage]);
+
+  // 마지막 장의 본문 끝까지 내려가면 "다 읽음". 그 쪽에서는 100% 로 보여준다
+  const [finishedPage, setFinishedPage] = useState<number | null>(null);
+  const handleReachEnd = useCallback(() => {
+    recordReadingFinish(Number(id));
+    setFinishedPage(Number(page));
+  }, [id, page]);
+  const isFinishedNow = isLastPage && finishedPage === currentPage;
+
   return (
     <div className="h-[calc(100dvh-var(--header-height))] w-full overflow-hidden">
       <div
-        className={`bg-[#d7efe9] h-full flex flex-col p-6 md:p-8 transition-transform duration-200 ${
+        className={`bg-[#d7efe9] h-full flex flex-col pb-6 transition-transform duration-200 ${
           swipeDirection === "left" ? "animate-slideOutLeft" : ""
         } ${swipeDirection === "right" ? "animate-slideOutRight" : ""}`}
       >
-        {/* 뒤로 가기는 제목 줄 옆에 겹쳐 두어 제목이 위로 올라오게 한다 */}
-        <div className="relative mx-auto flex min-h-0 w-full max-w-2xl flex-1 flex-col">
-          {/* 쪽 이동이 기록에 쌓이므로 책 상세로 바로 돌아간다 */}
-          <BackButton
-            to={`/detail/${id}`}
-            className="absolute -left-2 -top-3 z-10"
-          />
-          <ReadContent
+        {/* 단어 선택/쪽 이동은 기록에 쌓지 않으므로 뒤로 가면 책 상세로 돌아간다 */}
+        <PageTopBar backFallback={`/detail/${id}`} className="mb-6">
+          <ReadTitle
             title={data?.title}
             author={book?.author}
-            content={data?.content}
             page={data?.page}
             totalPage={data?.totalPage}
-            onScrollDirection={handleScrollDirection}
+            percent={getReadingPercent(
+              currentPage,
+              data?.totalPage ?? 0,
+              isFinishedNow,
+            )}
           />
+        </PageTopBar>
+
+        <div className="flex min-h-0 flex-1 flex-col px-6 md:px-8">
+          <div className="mx-auto min-h-0 w-full max-w-2xl flex-1">
+            <ReadContent
+              content={data?.content}
+              onScrollDirection={handleScrollDirection}
+              onReachEnd={isLastPage ? handleReachEnd : undefined}
+            />
+          </div>
         </div>
 
-        <LevelPanel
-          isVisible={isLevelPanelVisible}
-          level={level}
-          recommendedLevel={recommendedLevel}
-          onLevelChange={setLevel}
-        />
+        <div className="px-6 md:px-8">
+          <LevelPanel
+            isVisible={isLevelPanelVisible}
+            level={level}
+            recommendedLevel={recommendedLevel}
+            onLevelChange={setLevel}
+          />
+        </div>
       </div>
     </div>
   );
