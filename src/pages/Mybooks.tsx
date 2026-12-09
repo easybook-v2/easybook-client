@@ -34,8 +34,8 @@ export const MyBooks = () => {
   if (error) return <ErrorContent error={error} />;
 
   return (
-    <div className="mx-auto min-h-dvh w-full max-w-5xl bg-white px-6 py-6">
-      <BackButton className="sticky top-[53px] z-20 bg-white/90 shadow-sm -ml-2 mb-2" />
+    <div className="mx-auto min-h-[calc(100dvh-var(--header-height))] w-full max-w-5xl bg-white px-6 py-6">
+      <BackButton className="sticky top-[var(--header-height)] z-20 bg-white/90 shadow-sm -ml-2 mb-2" />
       <h1 className="text-2xl font-bold mb-6">최근에 읽은 책</h1>
 
       {readBooks.length === 0 && (

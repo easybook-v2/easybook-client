@@ -35,7 +35,7 @@ export default function Detail() {
     <div>
       <Header />
       <section className="mx-auto w-full max-w-2xl px-4 pb-12 sm:px-6">
-        <BackButton className="sticky top-[53px] z-20 bg-white/90 shadow-sm -ml-2 mt-3" />
+        <BackButton className="sticky top-[var(--header-height)] z-20 bg-white/90 shadow-sm -ml-2 mt-3" />
         <div className="flex justify-center mt-4 flex-col items-center">
           <img
             className="aspect-[2/3] w-32 rounded-md object-cover shadow-md sm:w-40"

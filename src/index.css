@@ -31,6 +31,11 @@
   --color-ring: oklch(0.556 0 0);
 }
 
+/* 헤더 높이: 헤더 아래 화면의 높이/고정 위치 계산에 같이 쓴다 */
+:root {
+  --header-height: 54px;
+}
+
 /* base 레이어 */
 @layer base {
   * {
@@ -47,6 +52,44 @@
   src: url("/fonts/HSJandari.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
+}
+
+/* 읽기 화면 애니메이션 */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideOutLeft {
+  to {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+}
+
+@keyframes slideOutRight {
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slideOutLeft {
+  animation: slideOutLeft 0.2s ease-out forwards;
+}
+
+.animate-slideOutRight {
+  animation: slideOutRight 0.2s ease-out forwards;
 }
 
 /* 스크롤바 숨김 (캐러셀) */
