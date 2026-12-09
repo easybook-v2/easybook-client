@@ -1,30 +1,21 @@
 import { useState } from "react";
-import { usePostWordAssessment } from "../../hooks";
+import { useGetBookWords, usePostWordAssessment } from "../../hooks";
 import type { IWordAssessmentRequest } from "../../apis/postWordAssessment";
 import { useNavigate, useParams } from "react-router-dom";
 import { BackButton } from "../../components";
-
-type Word = {
-  word: string;
-  knows: boolean;
-};
 
 export const Test1 = () => {
   const { id } = useParams<{ id: string }>();
   const { mutate, error, isPending } = usePostWordAssessment(id ?? "");
   const navigate = useNavigate();
 
-  const words: Word[] = [
-    { word: "한탄", knows: false },
-    { word: "부귀", knows: false },
-    { word: "폐단", knows: false },
-    { word: "고뇌", knows: false },
-    { word: "파멸", knows: false },
-    { word: "읊조리다", knows: false },
-    { word: "어폐", knows: false },
-    { word: "권세", knows: false },
-    { word: "각설하다", knows: false },
-  ];
+  // 책 본문에서 뽑아 둔 어휘 테스트 단어
+  const {
+    data: wordsData,
+    isLoading: isWordsLoading,
+    error: wordsError,
+  } = useGetBookWords(id);
+  const words = wordsData?.words ?? [];
 
   const [selectedWords, setSelectedWords] = useState<string[]>([]);
 
@@ -38,9 +29,9 @@ export const Test1 = () => {
 
   const handleSubmit = () => {
     // API 요청 형식에 맞게 변환
-    const wordAssessments: IWordAssessmentRequest[] = words.map((item) => ({
-      word: item.word,
-      knows: selectedWords.includes(item.word),
+    const wordAssessments: IWordAssessmentRequest[] = words.map((word) => ({
+      word,
+      knows: selectedWords.includes(word),
     }));
 
     console.log("전송 데이터:", wordAssessments);
@@ -48,7 +39,6 @@ export const Test1 = () => {
   };
 
   const handleSkip = () => {
-    // 모든 단어를 knows: false로 설정
     if (!id) return;
     navigate(`/read/${id}/1`);
   };
@@ -75,17 +65,27 @@ export const Test1 = () => {
         </div>
 
         {/* 단어 그리드 */}
+        {isWordsLoading && (
+          <p className="mb-12 text-center text-base text-gray-400">
+            단어를 불러오는 중입니다...
+          </p>
+        )}
+        {wordsError && (
+          <p className="mb-12 text-center text-base text-gray-400">
+            단어를 불러오지 못했어요. 건너뛰고 바로 읽을 수 있어요.
+          </p>
+        )}
         <div className="grid grid-cols-3 gap-4 mb-12">
-          {words.map((item, index) => (
+          {words.map((word) => (
             <button
-              key={index}
-              onClick={() => toggleWord(item.word)}
+              key={word}
+              onClick={() => toggleWord(word)}
               disabled={isPending}
               className={`
                 py-6 px-3 rounded-xl text-xl sm:text-2xl font-bold
                 transition-all duration-200
                 ${
-                  selectedWords.includes(item.word)
+                  selectedWords.includes(word)
                     ? "bg-teal-500 text-white shadow-lg scale-105"
                     : "bg-gray-50 text-gray-300"
                 }
@@ -93,7 +93,7 @@ export const Test1 = () => {
                 disabled:opacity-50 disabled:cursor-not-allowed
               `}
             >
-              {item.word}
+              {word}
             </button>
           ))}
         </div>
@@ -103,9 +103,11 @@ export const Test1 = () => {
           {/* 선택완료 버튼 */}
           <button
             onClick={handleSubmit}
+            disabled={isPending || words.length === 0}
             className="w-full bg-teal-500 text-white py-5 rounded-2xl text-xl font-bold
              hover:bg-teal-600 active:bg-teal-700 transition-all
-             shadow-lg hover:shadow-xl"
+             shadow-lg hover:shadow-xl
+             disabled:opacity-50 disabled:cursor-not-allowed"
           >
             선택완료
           </button>
