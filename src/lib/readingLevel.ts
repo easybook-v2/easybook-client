@@ -21,6 +21,14 @@ export const getSavedReadingLevel = (): number | null => {
   }
 };
 
+export const clearSavedReadingLevel = () => {
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // 저장소를 못 쓰는 환경이면 지울 값도 없다
+  }
+};
+
 export const saveReadingLevel = (level: number) => {
   if (!isValidLevel(level)) return;
   try {

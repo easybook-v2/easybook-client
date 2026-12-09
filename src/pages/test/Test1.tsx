@@ -3,6 +3,7 @@ import { useGetBookWords, usePostWordAssessment } from "../../hooks";
 import type { IWordAssessmentRequest } from "../../apis/postWordAssessment";
 import { useNavigate, useParams } from "react-router-dom";
 import { BackButton } from "../../components";
+import { clearSavedReadingLevel } from "../../lib/readingLevel";
 
 export const Test1 = () => {
   const { id } = useParams<{ id: string }>();
@@ -40,6 +41,8 @@ export const Test1 = () => {
 
   const handleSkip = () => {
     if (!id) return;
+    // 건너뛰면 이전 테스트의 추천 단계도 보여주지 않는다
+    clearSavedReadingLevel();
     navigate(`/read/${id}/1`);
   };
 
