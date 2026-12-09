@@ -2,7 +2,8 @@ const STORAGE_KEY = "easybook:readingLevel";
 
 export const MIN_READING_LEVEL = 1;
 export const MAX_READING_LEVEL = 5;
-export const DEFAULT_READING_LEVEL = 3;
+// 레벨 테스트를 안 했거나 건너뛰었을 때는 AI 변환 없이 원문으로 시작한다
+export const DEFAULT_READING_LEVEL = MAX_READING_LEVEL;
 
 const isValidLevel = (level: number) =>
   Number.isInteger(level) &&
