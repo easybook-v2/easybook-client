@@ -31,9 +31,7 @@ export const Main = () => {
       book.author.toLowerCase().includes(query.toLowerCase()),
   );
 
-  const displayedBooks = showAllBooks
-    ? filteredBooks
-    : filteredBooks;
+  const displayedBooks = showAllBooks ? filteredBooks : filteredBooks;
 
   const isSearching = query.trim().length > 0;
 
