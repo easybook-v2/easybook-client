@@ -56,20 +56,22 @@ export const Test1 = () => {
   return (
     <div className="min-h-screen bg-white flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-lg">
-        <BackButton
-          to={id ? `/detail/${id}` : undefined}
-          className="-ml-2 mb-6"
-        />
-        {/* 제목 */}
-        <div className="mb-12">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 leading-tight">
-            알고 있는 단어를
-            <br />
-            골라보세요.
-          </h1>
-          <p className="text-base text-gray-400">
-            선택한 책에서 발췌된 어휘입니다
-          </p>
+        {/* 제목: 뒤로가기 아이콘은 첫 줄 앞에 맞춘다 */}
+        <div className="mb-12 flex items-start gap-1">
+          <BackButton
+            to={id ? `/detail/${id}` : undefined}
+            className="-ml-2 -mt-0.5 sm:mt-0.5"
+          />
+          <div className="min-w-0">
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 leading-tight">
+              알고 있는 단어를
+              <br />
+              골라보세요.
+            </h1>
+            <p className="text-base text-gray-400">
+              선택한 책에서 발췌된 어휘입니다
+            </p>
+          </div>
         </div>
 
         {/* 단어 그리드 */}
