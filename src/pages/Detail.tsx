@@ -1,7 +1,14 @@
 import { useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useParams, useNavigate } from "react-router";
-import { Header, PageTopBar, Spinner } from "../components";
+import {
+  BookCover,
+  Header,
+  PageTopBar,
+  Skeleton,
+  SkeletonText,
+  Spinner,
+} from "../components";
 import { bookWordsQueryOptions } from "../hooks";
 import { useGetBook } from "../model/useGetBook";
 import Button from "../components/Button";
@@ -11,7 +18,7 @@ export default function Detail() {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
 
-  const { data } = useGetBook(id);
+  const { data, isPending } = useGetBook(id);
   const queryClient = useQueryClient();
   const [isLoadingWords, setIsLoadingWords] = useState(false);
 
@@ -26,25 +33,30 @@ export default function Detail() {
     navigate(`/test1/${id}`);
   };
 
-  const isValidImageUrl = (url: string | null | undefined): boolean => {
-    if (!url) return false;
-    return url.startsWith("http://") || url.startsWith("https://");
-  };
-
   return (
     <div>
       <Header />
       <PageTopBar />
       <section className="mx-auto w-full max-w-2xl px-4 pb-12 sm:px-6">
         <div className="flex justify-center flex-col items-center">
-          <img
-            className="aspect-[2/3] w-32 rounded-md object-cover shadow-md sm:w-40"
-            src={isValidImageUrl(data?.imageUrl) ? data?.imageUrl : noImgIcon}
-            alt={data?.title}
+          <BookCover
+            className="w-32 rounded-md shadow-md sm:w-40"
+            src={isPending ? undefined : (data?.imageUrl ?? null)}
+            alt={data?.title ?? "책 표지"}
+            fallbackImage={noImgIcon}
           />
           <div className="my-3 flex flex-col justify-center items-center">
-            <h1 className="text-2xl font-semibold">{data?.title}</h1>
-            <small className="text-[12px]">{data?.author}</small>
+            {isPending ? (
+              <>
+                <Skeleton className="h-8 w-40 rounded" />
+                <Skeleton className="mt-1 h-4 w-20 rounded" />
+              </>
+            ) : (
+              <>
+                <h1 className="text-2xl font-semibold">{data?.title}</h1>
+                <small className="text-[12px]">{data?.author}</small>
+              </>
+            )}
           </div>
           <Button onClick={handleClick} disabled={isLoadingWords}>
             {isLoadingWords ? (
@@ -59,7 +71,11 @@ export default function Detail() {
         </div>
         <hr className="my-6 border-t border-gray-200" />
         <h4 className="font-bold">설명</h4>
-        <p>{data?.description}</p>
+        {isPending ? (
+          <SkeletonText lines={4} className="mt-2" />
+        ) : (
+          <p>{data?.description}</p>
+        )}
       </section>
     </div>
   );

@@ -54,6 +54,79 @@
   font-style: normal;
 }
 
+/* 난이도 슬라이더: 채워진 부분이 손잡이를 따라가도록 --progress(0~1)로 그린다 */
+.level-range {
+  --thumb-size: 22px;
+  --track-height: 8px;
+  --fill-end: calc(
+    var(--thumb-size) / 2 + (100% - var(--thumb-size)) * var(--progress, 0)
+  );
+  appearance: none;
+  -webkit-appearance: none;
+  height: var(--thumb-size);
+  background: transparent;
+  cursor: pointer;
+}
+
+.level-range:focus-visible {
+  outline: 2px solid #5eb5a8;
+  outline-offset: 4px;
+  border-radius: 9999px;
+}
+
+.level-range::-webkit-slider-runnable-track {
+  height: var(--track-height);
+  border-radius: 9999px;
+  background: linear-gradient(
+    to right,
+    #5eb5a8 var(--fill-end),
+    #e2e8f0 var(--fill-end)
+  );
+}
+
+.level-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  margin-top: calc((var(--track-height) - var(--thumb-size)) / 2);
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  background: #5eb5a8;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition: transform 150ms ease-out;
+}
+
+.level-range:active::-webkit-slider-thumb {
+  transform: scale(1.15);
+}
+
+.level-range::-moz-range-track {
+  height: var(--track-height);
+  border-radius: 9999px;
+  background: #e2e8f0;
+}
+
+.level-range::-moz-range-progress {
+  height: var(--track-height);
+  border-radius: 9999px;
+  background: #5eb5a8;
+}
+
+.level-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: var(--thumb-size);
+  height: var(--thumb-size);
+  border: 3px solid #fff;
+  border-radius: 9999px;
+  background: #5eb5a8;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.3);
+  transition: transform 150ms ease-out;
+}
+
+.level-range:active::-moz-range-thumb {
+  transform: scale(1.15);
+}
+
 /* 읽기 화면 애니메이션 */
 @keyframes fadeIn {
   from {
