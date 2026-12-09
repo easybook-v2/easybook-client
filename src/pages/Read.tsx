@@ -3,6 +3,12 @@ import { useParams, useNavigate } from "react-router-dom";
 import { useGetRead } from "../model/useGetRead";
 import { useGetBook } from "../model/useGetBook";
 import { BackButton } from "../components";
+import {
+  DEFAULT_READING_LEVEL,
+  MAX_READING_LEVEL,
+  MIN_READING_LEVEL,
+  getSavedReadingLevel,
+} from "../lib/readingLevel";
 
 const SWIPE_THRESHOLD_PX = 80;
 
@@ -58,7 +64,7 @@ const LevelSlider = memo(function LevelSlider({
 
   const commit = useCallback(() => {
     setIsDragging(false);
-    const clamped = Math.min(5, Math.max(1, temp));
+    const clamped = Math.min(MAX_READING_LEVEL, Math.max(MIN_READING_LEVEL, temp));
     if (clamped !== value) onCommit(clamped);
   }, [temp, value, onCommit]);
 
@@ -66,8 +72,8 @@ const LevelSlider = memo(function LevelSlider({
     <div className="relative">
       <input
         type="range"
-        min={1}
-        max={5}
+        min={MIN_READING_LEVEL}
+        max={MAX_READING_LEVEL}
         value={temp}
         onChange={(e) => setTemp(Number(e.target.value))}
         onMouseDown={() => setIsDragging(true)}
@@ -102,7 +108,11 @@ const LevelSlider = memo(function LevelSlider({
 
 export default function Read() {
   const { id, page } = useParams<{ id: string; page: string }>();
-  const [level, setLevel] = useState<number>(3);
+  // 레벨 테스트 결과가 있으면 그 난이도로 시작한다
+  const [recommendedLevel] = useState<number | null>(getSavedReadingLevel);
+  const [level, setLevel] = useState<number>(
+    recommendedLevel ?? DEFAULT_READING_LEVEL
+  );
   const [swipeDirection, setSwipeDirection] = useState<"left" | "right" | null>(
     null
   );
@@ -213,7 +223,14 @@ export default function Read() {
 
         <div className="mx-auto mt-auto w-full max-w-2xl border-t border-slate-300/60 pt-6 animate-fadeIn">
           <div className="space-y-3">
-            <div className="text-lg font-semibold text-slate-800">난이도</div>
+            <div className="flex items-baseline justify-between">
+              <div className="text-lg font-semibold text-slate-800">난이도</div>
+              {recommendedLevel !== null && (
+                <span className="text-sm text-slate-600">
+                  추천 {recommendedLevel}단계
+                </span>
+              )}
+            </div>
             <div className="flex items-center justify-between text-sm text-slate-700">
               <span>쉬움</span>
               <span>어려움</span>

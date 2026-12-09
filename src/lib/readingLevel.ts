@@ -1,0 +1,31 @@
+const STORAGE_KEY = "easybook:readingLevel";
+
+export const MIN_READING_LEVEL = 1;
+export const MAX_READING_LEVEL = 5;
+export const DEFAULT_READING_LEVEL = 3;
+
+const isValidLevel = (level: number) =>
+  Number.isInteger(level) &&
+  level >= MIN_READING_LEVEL &&
+  level <= MAX_READING_LEVEL;
+
+// 레벨 테스트로 저장해 둔 추천 레벨. 없거나 잘못된 값이면 null
+export const getSavedReadingLevel = (): number | null => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw === null) return null;
+    const level = Number(raw);
+    return isValidLevel(level) ? level : null;
+  } catch {
+    return null;
+  }
+};
+
+export const saveReadingLevel = (level: number) => {
+  if (!isValidLevel(level)) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, String(level));
+  } catch {
+    // 저장소를 못 쓰는 환경이면 추천 레벨 없이 기본값으로 읽는다
+  }
+};
