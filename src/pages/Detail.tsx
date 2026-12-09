@@ -1,5 +1,8 @@
+import { useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useParams, useNavigate } from "react-router";
 import { BackButton, Header } from "../components";
+import { bookWordsQueryOptions } from "../hooks";
 import { useGetBook } from "../model/useGetBook";
 import Button from "../components/Button";
 import { noImgIcon } from "../assets";
@@ -9,8 +12,17 @@ export default function Detail() {
   const navigate = useNavigate();
 
   const { data } = useGetBook(id);
+  const queryClient = useQueryClient();
+  const [isLoadingWords, setIsLoadingWords] = useState(false);
 
-  const handleClick = () => {
+  // 테스트 단어를 모두 불러온 뒤에 단어 선택 페이지로 이동한다
+  const handleClick = async () => {
+    setIsLoadingWords(true);
+    try {
+      await queryClient.fetchQuery(bookWordsQueryOptions(id));
+    } catch {
+      // 실패해도 Test1에서 오류 안내와 건너뛰기를 보여준다
+    }
     navigate(`/test1/${id}`);
   };
 
@@ -23,7 +35,7 @@ export default function Detail() {
     <div>
       <Header />
       <section className="mx-auto w-full max-w-2xl px-4 pb-12 sm:px-6">
-        <BackButton className="sticky top-[53px] z-20 bg-white/90 shadow-sm -ml-2 mt-3" />
+        <BackButton className="sticky top-[var(--header-height)] z-20 bg-white/90 shadow-sm -ml-2 mt-3" />
         <div className="flex justify-center mt-4 flex-col items-center">
           <img
             className="aspect-[2/3] w-32 rounded-md object-cover shadow-md sm:w-40"
@@ -34,7 +46,9 @@ export default function Detail() {
             <h1 className="text-2xl font-semibold">{data?.title}</h1>
             <small className="text-[12px]">{data?.author}</small>
           </div>
-          <Button onClick={handleClick}>읽기</Button>
+          <Button onClick={handleClick} disabled={isLoadingWords}>
+            {isLoadingWords ? "단어를 불러오는 중..." : "읽기"}
+          </Button>
         </div>
         <hr className="my-6 border-t border-gray-200" />
         <h4 className="font-bold">설명</h4>
