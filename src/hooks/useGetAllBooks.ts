@@ -2,11 +2,11 @@ import { useQuery } from "@tanstack/react-query";
 import { getAllBooks } from "../apis/getAllBooks";
 
 export interface IBookType {
-  id: 1;
-  title: "어린왕자";
-  author: "생텍쥐페리";
-  totalPages: 96;
-  imageUrl: "string";
+  id: number;
+  title: string;
+  author: string;
+  totalPages: number;
+  imageUrl: string;
 }
 
 export const useGetAllBooks = () => {
