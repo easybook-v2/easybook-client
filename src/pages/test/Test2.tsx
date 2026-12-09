@@ -34,7 +34,9 @@ export const Test2 = () => {
         <p className="mt-2 text-3xl font-bold text-gray-900">
           {result.estimated_level_name}
         </p>
-        <p className="mt-4 text-base text-gray-500">{result.explanation}</p>
+        <p className="mt-4 text-base break-keep text-gray-500">
+          {result.explanation}
+        </p>
         <div className="mt-10">
           <Button onClick={handleStart}>이 난이도로 읽기</Button>
         </div>
