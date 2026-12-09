@@ -3,7 +3,7 @@ import {
   SearchBar,
   CategoryTags,
   BookCarousel,
-  LoadingContent,
+  BookCarouselSkeleton,
   ErrorContent,
 } from "../components";
 import { useGetAllBooks } from "../hooks/useGetAllBooks";
@@ -35,8 +35,7 @@ export const Main = () => {
 
   const isSearching = query.trim().length > 0;
 
-  if (isPending) return <LoadingContent />;
-
+  // 로딩 중에도 제목·검색바·카테고리는 먼저 보여주고, 책 영역만 스켈레톤으로 대신한다
   if (error) return <ErrorContent error={error} />;
 
   return (
@@ -70,13 +69,16 @@ export const Main = () => {
           </h2>
           <button
             onClick={() => setShowAllBooks(!showAllBooks)}
-            className="text-sm text-gray-600 hover:text-gray-900 transition-colors"
+            disabled={isPending}
+            className="text-sm text-gray-600 hover:text-gray-900 transition-colors disabled:invisible"
           >
             {showAllBooks ? "접기" : "모두보기"}
           </button>
         </div>
 
-        {filteredBooks.length === 0 ? (
+        {isPending ? (
+          <BookCarouselSkeleton />
+        ) : filteredBooks.length === 0 ? (
           <p className="text-sm text-gray-500 text-center py-10">
             검색 결과가 없습니다.
           </p>
