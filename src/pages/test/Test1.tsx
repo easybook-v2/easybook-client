@@ -54,12 +54,12 @@ export const Test1 = () => {
   };
 
   return (
-    <div className="relative min-h-screen bg-white flex items-center justify-center px-6 py-12">
-      <BackButton
-        to={id ? `/detail/${id}` : undefined}
-        className="absolute left-4 top-4"
-      />
+    <div className="min-h-screen bg-white flex items-center justify-center px-6 py-12">
       <div className="w-full max-w-lg">
+        <BackButton
+          to={id ? `/detail/${id}` : undefined}
+          className="-ml-2 mb-6"
+        />
         {/* 제목 */}
         <div className="mb-12">
           <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 leading-tight">
