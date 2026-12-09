@@ -31,8 +31,6 @@ export const Main = () => {
       book.author.toLowerCase().includes(query.toLowerCase()),
   );
 
-  const displayedBooks = showAllBooks ? filteredBooks : filteredBooks;
-
   const isSearching = query.trim().length > 0;
 
   // 로딩 중에도 제목·검색바·카테고리는 먼저 보여주고, 책 영역만 스켈레톤으로 대신한다
@@ -84,7 +82,7 @@ export const Main = () => {
           </p>
         ) : showAllBooks ? (
           <div className="grid grid-cols-3 gap-4 sm:grid-cols-4 md:grid-cols-5 md:gap-6 lg:grid-cols-6">
-            {displayedBooks.map((book) => (
+            {filteredBooks.map((book) => (
               <div key={book.id} className="flex flex-col">
                 <img
                   src={
@@ -106,7 +104,7 @@ export const Main = () => {
           </div>
         ) : (
           <BookCarousel
-            books={displayedBooks}
+            books={filteredBooks}
             fallbackImage={noImgIcon}
             onSelect={(id) => navigate(`/detail/${id}`)}
           />
