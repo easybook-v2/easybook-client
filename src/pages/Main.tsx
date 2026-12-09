@@ -33,7 +33,7 @@ export const Main = () => {
 
   const displayedBooks = showAllBooks
     ? filteredBooks
-    : filteredBooks.slice(0, 6);
+    : filteredBooks;
 
   const isSearching = query.trim().length > 0;
 
