@@ -41,7 +41,8 @@ export const usePageSwipe = (
 
       setSwipeDirection(isNext ? "left" : "right");
       setTimeout(() => {
-        navigate(`/read/${bookId}/${targetPage}`);
+        // 쪽 이동은 기록에 쌓지 않아, 뒤로 가기가 곧바로 책 상세로 이어지게 한다
+        navigate(`/read/${bookId}/${targetPage}`, { replace: true });
         setSwipeDirection(null);
       }, SWIPE_EXIT_MS);
     };

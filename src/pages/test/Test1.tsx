@@ -2,7 +2,7 @@ import { useState } from "react";
 import { useGetBookWords, usePostWordAssessment } from "../../hooks";
 import type { IWordAssessmentRequest } from "../../apis/postWordAssessment";
 import { useNavigate, useParams } from "react-router-dom";
-import { BackButton } from "../../components";
+import { Header, PageTopBar, Spinner } from "../../components";
 import { clearSavedReadingLevel } from "../../lib/readingLevel";
 
 export const Test1 = () => {
@@ -43,35 +43,30 @@ export const Test1 = () => {
     if (!id) return;
     // 건너뛰면 이전 테스트의 추천 단계도 보여주지 않는다
     clearSavedReadingLevel();
-    navigate(`/read/${id}/1`);
+    navigate(`/read/${id}/1`, { replace: true });
   };
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-6 py-12">
-      <div className="w-full max-w-lg">
-        {/* 제목: 뒤로가기 아이콘은 첫 줄 앞에 맞춘다 */}
-        <div className="mb-12 flex items-start gap-1">
-          <BackButton
-            to={id ? `/detail/${id}` : undefined}
-            className="-ml-2 -mt-0.5 sm:mt-0.5"
-          />
-          <div className="min-w-0">
-            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3 leading-tight">
-              알고 있는 단어를
-              <br />
-              골라보세요.
-            </h1>
-            <p className="text-base text-gray-400">
-              선택한 책에서 발췌된 어휘입니다
-            </p>
-          </div>
-        </div>
+    <div className="min-h-screen bg-white">
+      <Header />
+      <PageTopBar backFallback={`/detail/${id}`}>
+        <h1 className="font-hsjandari text-3xl sm:text-4xl text-gray-900 mb-3 leading-10">
+          알고 있는 단어를
+          <br />
+          골라보세요.
+        </h1>
+        <p className="font-hsjandari text-base text-gray-400">
+          선택한 책에서 발췌된 어휘입니다
+        </p>
+      </PageTopBar>
 
+      <div className="mx-auto w-full max-w-lg px-6 pt-10 pb-12">
         {/* 단어 그리드 */}
         {isWordsLoading && (
-          <p className="mb-12 text-center text-base text-gray-400">
-            단어를 불러오는 중입니다...
-          </p>
+          <div className="mb-12 flex flex-col items-center gap-3 text-base text-gray-400">
+            <Spinner size={32} />
+            <p>단어를 불러오는 중입니다...</p>
+          </div>
         )}
         {wordsError && (
           <p className="mb-12 text-center text-base text-gray-400">
