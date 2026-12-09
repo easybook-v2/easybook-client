@@ -20,8 +20,13 @@ export interface IAssessmentResult {
 }
 
 export const postWordAssessment = async (
+  bookId: string,
   words: IWordAssessmentRequest[]
 ): Promise<IAssessmentResult> => {
-  const res = await instance.post(`/api/words/evaluate`, { words });
+  const res = await instance.post(`/api/words/evaluate`, {
+    // 라우트 파라미터는 문자열이고, 서버는 숫자 id를 받는다
+    bookId: Number(bookId),
+    words,
+  });
   return res.data;
 };
