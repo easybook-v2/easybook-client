@@ -28,6 +28,9 @@ export const LevelSlider = memo(function LevelSlider({
 }: LevelSliderProps) {
   const [position, setPosition] = useState<number>(value);
   const frameRef = useRef<number | null>(null);
+  // 맞춰지는 애니메이션이 끝나는 순간의 최신 난이도 (그 사이 밖에서 바뀌었을 수 있다)
+  const valueRef = useRef(value);
+  valueRef.current = value;
 
   const stopSnapping = useCallback(() => {
     if (frameRef.current === null) return;
@@ -56,7 +59,13 @@ export const LevelSlider = memo(function LevelSlider({
       const tick = (now: number) => {
         const progress = Math.min(1, (now - startedAt) / SNAP_DURATION_MS);
         setPosition(from + (to - from) * easeOutCubic(progress));
-        frameRef.current = progress < 1 ? requestAnimationFrame(tick) : null;
+        if (progress < 1) {
+          frameRef.current = requestAnimationFrame(tick);
+          return;
+        }
+        frameRef.current = null;
+        // 맞춰지는 동안 밖에서 난이도가 바뀌었다면(예: 원문으로 되돌림) 그 값으로 따라간다
+        setPosition(valueRef.current);
       };
       frameRef.current = requestAnimationFrame(tick);
     },
