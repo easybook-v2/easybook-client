@@ -1,9 +1,12 @@
 import axios from "axios";
 import { clearAccessToken, getAccessToken } from "./auth";
 
+// 무료 서버가 잠들어 있으면 깨어나는 데 1분 이상 걸릴 수 있어, 그동안 요청을 끊지 않도록 넉넉하게 둔다.
+const REQUEST_TIMEOUT_MS = 180000;
+
 const instance = axios.create({
   baseURL: import.meta.env.VITE_API_BASE_URL,
-  timeout: 60000,
+  timeout: REQUEST_TIMEOUT_MS,
 });
 
 // 로그인했다면 모든 요청에 토큰을 실어 보낸다
