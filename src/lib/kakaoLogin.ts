@@ -1,3 +1,5 @@
+import { warmUpServer } from "./warmUp";
+
 const STATE_KEY = "easybook:kakaoState";
 const RETURN_TO_KEY = "easybook:loginReturnTo";
 
@@ -25,6 +27,9 @@ export const startKakaoLogin = (
   returnTo = `${window.location.pathname}${window.location.search}`,
 ) => {
   if (!KAKAO_CLIENT_ID) return;
+
+  // 카카오 화면에 있는 동안 서버가 깨어나도록 먼저 깨운다. 돌아와서 로그인 요청을 보낼 때 덜 기다리게 한다
+  warmUpServer();
 
   const state = generateState();
   try {
