@@ -15,6 +15,8 @@
   --color-border: oklch(0.922 0 0);
   --color-input: oklch(0.922 0 0);
   --color-ring: oklch(0.708 0 0);
+  /* 이지북 로고 색 */
+  --color-brand: #37baa8;
   --font-hsjandari: "HSJandari", sans-serif;
 }
 
