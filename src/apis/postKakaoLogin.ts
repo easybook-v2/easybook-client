@@ -3,6 +3,8 @@ import instance from "../lib/axios";
 export interface IAuthUser {
   id: number;
   nickname: string;
+  // 레벨 테스트로 정한 내 읽기 난이도 (1~5). 아직 정하지 않았으면 null
+  readingLevel: number | null;
 }
 
 export interface IKakaoLoginResponse {

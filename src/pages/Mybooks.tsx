@@ -10,6 +10,7 @@ import type { IReadingRecord } from "../apis/getReadingHistory";
 import { useGetAllBooks } from "../hooks/useGetAllBooks";
 import { useReadingHistory } from "../hooks/useReadingHistory";
 import { getReadingPercent } from "../lib/readingPercent";
+import { formatReadingLevel } from "../lib/readingLevel";
 
 // 2026.12.09 처럼 점으로 구분하고 월/일은 두 자리로 맞춘다
 const formatDate = (isoDate: string) => {
@@ -98,7 +99,8 @@ export const MyBooks = () => {
                     {book.author}
                   </p>
                   <p className="text-gray-500 text-sm">
-                    총 {book.totalPages}쪽 · {percent}%
+                    총 {book.totalPages}쪽 · {percent}% ·{" "}
+                    {formatReadingLevel(record.readingLevel)}
                   </p>
                   <ProgressBar percent={percent} />
                   <p className="text-teal-600 text-sm">

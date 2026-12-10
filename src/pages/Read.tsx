@@ -17,11 +17,8 @@ import {
   usePageSwipe,
   useToast,
 } from "../hooks";
-import {
-  DEFAULT_READING_LEVEL,
-  MAX_READING_LEVEL,
-  getSavedReadingLevel,
-} from "../lib/readingLevel";
+import { DEFAULT_READING_LEVEL, MAX_READING_LEVEL } from "../lib/readingLevel";
+import { useInitialReadingLevel } from "../hooks/useInitialReadingLevel";
 import { getFallbackMessage } from "../lib/readFallback";
 import { useRecordProgress } from "../hooks/useRecordProgress";
 import { getReadingPercent } from "../lib/readingPercent";
@@ -40,13 +37,20 @@ export default function Read() {
     show: showToast,
     dismiss: dismissToast,
   } = useToast();
-  // 레벨 테스트 결과가 있으면 그 난이도로 시작하고, 없거나 건너뛰었으면 원문으로 시작한다
-  const [recommendedLevel] = useState<number | null>(getSavedReadingLevel);
-  const [level, setLevel] = useState<number>(
-    recommendedLevel ?? DEFAULT_READING_LEVEL,
-  );
+  // 시작 난이도: 이 책을 읽던 난이도 > 내 레벨 테스트 결과 > 원문. 로그인했으면 서버 값을 받을 때까지 정해지지 않는다(null)
+  const { level: initialLevel, recommendedLevel } = useInitialReadingLevel(id);
+  // 읽는 중에 사용자가 직접 고른 난이도. 고르기 전에는 시작 난이도를 쓴다
+  const [chosenLevel, setChosenLevel] = useState<number | null>(null);
+  const resolvedLevel = chosenLevel ?? initialLevel;
+  const isLevelResolved = resolvedLevel !== null;
+  const level = resolvedLevel ?? DEFAULT_READING_LEVEL;
 
-  const { data, isPending, isError } = useGetRead(Number(page), level, id);
+  const { data, isPending, isError } = useGetRead(
+    Number(page),
+    level,
+    id,
+    isLevelResolved,
+  );
   const { data: book } = useGetBook(id);
 
   // 요청한 난이도로 못 바꿔서 원문을 받았다면(하루 한도 소진, AI 장애 등) 원문 단계로 옮기고 이유를 알린다.
@@ -72,7 +76,7 @@ export default function Read() {
           fallbackReason: null,
         },
     );
-    setLevel(MAX_READING_LEVEL);
+    setChosenLevel(MAX_READING_LEVEL);
     showToast(getFallbackMessage(fallbackReason));
   }, [fallbackReason, data, queryClient, id, page, level, showToast]);
 
@@ -95,7 +99,7 @@ export default function Read() {
   // 요청한 난이도로 못 바꿔 원문이 온 경우(fallbackReason)는 곧 원문 난이도로 옮겨지니, 그동안은 저장하지 않는다
   const { recordFinish } = useRecordProgress({
     bookId: Number(id),
-    page: fallbackReason ? undefined : currentPage,
+    page: fallbackReason || !isLevelResolved ? undefined : currentPage,
     level,
   });
 
@@ -163,7 +167,7 @@ export default function Read() {
             isVisible={isLevelPanelVisible}
             level={level}
             recommendedLevel={recommendedLevel}
-            onLevelChange={setLevel}
+            onLevelChange={setChosenLevel}
           />
         </div>
       </div>
