@@ -1,11 +1,17 @@
 import { createBrowserRouter } from "react-router";
-import { KakaoCallback, Main, MyBooks, Onboarding, Test1 } from "./pages";
-import { KAKAO_CALLBACK_PATH } from "./lib/kakaoLogin";
-import { RequireLogin } from "./components/auth/RequireLogin";
+import {
+  Detail,
+  KakaoCallback,
+  Main,
+  MyBooks,
+  Onboarding,
+  Read,
+  Test1,
+  Test2,
+} from "./pages";
+import { KAKAO_CALLBACK_PATH } from "./lib";
+import { RequireLogin } from "./components";
 import { AppLayout, RootLayout } from "./layout";
-import Detail from "./pages/Detail";
-import Read from "./pages/Read";
-import { Test2 } from "./pages/test/Test2";
 
 export const Router = createBrowserRouter([
   {

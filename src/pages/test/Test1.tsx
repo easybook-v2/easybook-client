@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { useGetBookWords, usePostWordAssessment } from "../../hooks";
-import type { IWordAssessmentRequest } from "../../apis/postWordAssessment";
+import type { IWordAssessmentRequest } from "../../apis";
 import { useNavigate, useParams } from "react-router-dom";
 import { Header, PageTopBar, Spinner } from "../../components";
-import { clearSavedReadingLevel } from "../../lib/readingLevel";
+import { clearSavedReadingLevel } from "../../lib";
 
 export const Test1 = () => {
   const { id } = useParams<{ id: string }>();

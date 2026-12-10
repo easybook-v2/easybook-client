@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { RouterProvider } from "react-router";
 import { Router } from "./Router";
-import { QueryProvider } from "./lib/queryProvider";
+import { QueryProvider } from "./lib";
 import { Onboarding } from "./pages";
 
 function App() {

@@ -1,5 +1,5 @@
 import { useNavigate } from "react-router";
-import { useKakaoLoginCallback } from "../hooks/useKakaoLoginCallback";
+import { useKakaoLoginCallback } from "../hooks";
 
 // 카카오 로그인 뒤 돌아오는 화면. 처리는 useKakaoLoginCallback 이 하고, 여기서는 실패했을 때의 안내만 그린다.
 export const KakaoCallback = () => {

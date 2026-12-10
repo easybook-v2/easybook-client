@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { postKakaoLogin } from "../apis/postKakaoLogin";
-import { setAccessToken } from "../lib/auth";
+import { postKakaoLogin } from "../apis";
 import {
+  setAccessToken,
   consumeKakaoState,
   consumeReturnTo,
   getKakaoRedirectUri,
-} from "../lib/kakaoLogin";
+} from "../lib";
 
 const FAILURE_MESSAGE = "로그인하지 못했어요. 잠시 뒤에 다시 시도해 주세요.";
 const CANCELED_MESSAGE = "로그인이 취소됐어요.";

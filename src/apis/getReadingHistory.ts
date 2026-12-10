@@ -1,4 +1,4 @@
-import instance from "../lib/axios";
+import { instance } from "../lib";
 
 // 서버가 돌려주는 한 책의 읽은 기록. 로그인한 사용자 것만 오고, 최근에 읽기 시작한 책부터 온다
 export interface IReadingRecord {

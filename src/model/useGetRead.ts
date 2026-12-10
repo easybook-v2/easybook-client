@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
-import { getRead } from "../apis/getRead";
-import type { ContentFallbackReason } from "../lib/readFallback";
+import { getRead } from "../apis";
+import type { ContentFallbackReason } from "../lib";
 
 export interface BookType {
   page: number;
@@ -52,11 +52,14 @@ export const prefetchRead = (
 export const useGetRead = (
   page?: number,
   readingLevel?: number,
-  bookId?: string
+  bookId?: string,
+  // false 이면 요청하지 않는다. 시작 난이도가 아직 정해지지 않았을 때 쓴다
+  enabled = true,
 ) => {
   return useQuery<BookType>({
     queryKey: readQueryKey(bookId, page, readingLevel),
     queryFn: () => getRead(page, readingLevel, bookId),
+    enabled,
     retry: false,
     refetchOnWindowFocus: false,
   });
