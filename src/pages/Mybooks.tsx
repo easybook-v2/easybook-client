@@ -2,9 +2,9 @@ import { useNavigate } from "react-router";
 import { noImgIcon } from "../assets";
 import {
   ErrorContent,
-  LoadingContent,
   PageTopBar,
   ProgressBar,
+  ReadBookListSkeleton,
 } from "../components";
 import type { IReadingRecord } from "../apis/getReadingHistory";
 import { useGetAllBooks } from "../hooks/useGetAllBooks";
@@ -44,10 +44,11 @@ export const MyBooks = () => {
     return url.startsWith("http://") || url.startsWith("https://");
   };
 
-  if (isPending || isHistoryLoading) return <LoadingContent />;
-
   const loadError = error ?? historyError;
   if (loadError) return <ErrorContent error={loadError} />;
+
+  // 제목 줄은 그대로 두고 목록 자리만 스켈레톤으로 채운다
+  const isLoading = isPending || isHistoryLoading;
 
   return (
     <div className="min-h-[calc(100dvh-var(--header-height))] bg-white">
@@ -56,7 +57,9 @@ export const MyBooks = () => {
       </PageTopBar>
 
       <div className="mx-auto w-full max-w-5xl px-6 py-6">
-        {readBooks.length === 0 && (
+        {isLoading && <ReadBookListSkeleton />}
+
+        {!isLoading && readBooks.length === 0 && (
           <p className="text-gray-400">아직 읽은 책이 없어요.</p>
         )}
 
