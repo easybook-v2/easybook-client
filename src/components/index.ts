@@ -1,4 +1,5 @@
 export * from "./Header";
+export * from "./auth";
 export * from "./BackButton";
 export * from "./PageTopBar";
 export * from "./ProgressBar";
