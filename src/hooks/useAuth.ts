@@ -6,6 +6,7 @@ import {
   getAccessToken,
   subscribeAccessToken,
 } from "../lib/auth";
+import { isKakaoLoginAvailable } from "../lib/kakaoLogin";
 
 const ME_STALE_TIME_MS = 5 * 60 * 1000;
 
@@ -26,5 +27,9 @@ export const useAuth = () => {
 
   const logout = useCallback(() => clearAccessToken(), []);
 
-  return { isLoggedIn: Boolean(token), user, logout };
+  const isLoggedIn = Boolean(token);
+  // 책은 로그인해야 볼 수 있다. 다만 카카오 키가 없는 환경에서는 로그인할 방법이 없으니 막지 않는다.
+  const isLoginRequired = isKakaoLoginAvailable && !isLoggedIn;
+
+  return { isLoggedIn, isLoginRequired, user, logout };
 };
