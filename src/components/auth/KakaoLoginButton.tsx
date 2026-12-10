@@ -1,4 +1,4 @@
-import { isKakaoLoginAvailable, startKakaoLogin } from "../../lib/kakaoLogin";
+import { isKakaoLoginAvailable, startKakaoLogin } from "../../lib";
 import { KakaoSymbol } from "./KakaoSymbol";
 
 // 카카오 키가 설정되지 않은 환경(VITE_KAKAO_CLIENT_ID 없음)에서는 보이지 않는다

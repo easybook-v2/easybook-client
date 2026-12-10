@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import { useAuth } from "../../hooks/useAuth";
+import { useAuth } from "../../hooks";
 import { Header } from "../Header";
 import { LoginRequired } from "./LoginRequired";
 

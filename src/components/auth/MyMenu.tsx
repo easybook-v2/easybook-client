@@ -1,6 +1,6 @@
 import { useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { useDismiss } from "../../hooks/useDismiss";
+import { useDismiss } from "../../hooks";
 import { LogoutIcon } from "./LogoutIcon";
 import { MyIcon } from "./MyIcon";
 import { RecentBooks } from "./RecentBooks";

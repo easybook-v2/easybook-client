@@ -1,4 +1,4 @@
-import { Skeleton } from "../feedback/Skeleton";
+import { Skeleton } from "../feedback";
 
 interface ReadBookListSkeletonProps {
   /** 보여줄 카드 수 */

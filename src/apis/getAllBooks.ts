@@ -1,4 +1,4 @@
-import instance from "../lib/axios";
+import { instance } from "../lib";
 
 export const getAllBooks = async () => {
   const res = await instance.get(`/books`);

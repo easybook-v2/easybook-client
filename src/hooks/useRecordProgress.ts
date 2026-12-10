@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { putProgress } from "../apis/putProgress";
+import { putProgress } from "../apis";
 import { useAccessToken } from "./useAuth";
 import { READING_HISTORY_KEY } from "./useReadingHistory";
 

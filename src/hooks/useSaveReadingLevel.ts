@@ -1,8 +1,7 @@
 import { useCallback } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { putReadingLevel } from "../apis/putReadingLevel";
-import { getAccessToken } from "../lib/auth";
-import { saveReadingLevel } from "../lib/readingLevel";
+import { putReadingLevel } from "../apis";
+import { getAccessToken, saveReadingLevel } from "../lib";
 import { ME_QUERY_KEY } from "./useAuth";
 
 /**

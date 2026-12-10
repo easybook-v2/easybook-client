@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getBook } from "../apis/getBook";
+import { getBook } from "../apis";
 
 interface BookType {
   id: number;

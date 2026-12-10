@@ -1,6 +1,6 @@
 import { useNavigate } from "react-router";
 import { ezbookLogo } from "../assets";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "../hooks";
 import { AuthMenu } from "./auth";
 
 export const Header = () => {

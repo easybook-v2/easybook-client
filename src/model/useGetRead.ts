@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
-import { getRead } from "../apis/getRead";
-import type { ContentFallbackReason } from "../lib/readFallback";
+import { getRead } from "../apis";
+import type { ContentFallbackReason } from "../lib";
 
 export interface BookType {
   page: number;

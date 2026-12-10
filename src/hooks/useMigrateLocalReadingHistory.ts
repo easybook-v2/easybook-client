@@ -1,10 +1,7 @@
 import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
-import { postReadingHistoryImport } from "../apis/postReadingHistoryImport";
-import {
-  clearLegacyReadingHistory,
-  readLegacyReadingHistory,
-} from "../lib/legacyReadingHistory";
+import { postReadingHistoryImport } from "../apis";
+import { clearLegacyReadingHistory, readLegacyReadingHistory } from "../lib";
 import { useAccessToken } from "./useAuth";
 import { READING_HISTORY_KEY } from "./useReadingHistory";
 

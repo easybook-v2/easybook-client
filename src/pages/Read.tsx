@@ -1,9 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { prefetchRead, readQueryKey, useGetRead } from "../model/useGetRead";
-import type { BookType } from "../model/useGetRead";
-import { useGetBook } from "../model/useGetBook";
+import {
+  prefetchRead,
+  readQueryKey,
+  useGetRead,
+  type BookType,
+  useGetBook,
+} from "../model";
 import {
   LevelPanel,
   PageTopBar,
@@ -16,12 +20,15 @@ import {
   useLevelPanelVisibility,
   usePageSwipe,
   useToast,
+  useInitialReadingLevel,
+  useRecordProgress,
 } from "../hooks";
-import { DEFAULT_READING_LEVEL, MAX_READING_LEVEL } from "../lib/readingLevel";
-import { useInitialReadingLevel } from "../hooks/useInitialReadingLevel";
-import { getFallbackMessage } from "../lib/readFallback";
-import { useRecordProgress } from "../hooks/useRecordProgress";
-import { getReadingPercent } from "../lib/readingPercent";
+import {
+  DEFAULT_READING_LEVEL,
+  MAX_READING_LEVEL,
+  getFallbackMessage,
+  getReadingPercent,
+} from "../lib";
 
 // 변환이 이 시간보다 오래 걸릴 때만 "변환 중" 안내를 보여준다 (저장된 글은 금방 떠서 깜빡이지 않게)
 const CONVERTING_HINT_DELAY_MS = 800;

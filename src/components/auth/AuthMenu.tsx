@@ -1,4 +1,4 @@
-import type { IAuthUser } from "../../apis/postKakaoLogin";
+import type { IAuthUser } from "../../apis";
 import { KakaoLoginButton } from "./KakaoLoginButton";
 import { UserMenu } from "./UserMenu";
 

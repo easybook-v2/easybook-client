@@ -1,4 +1,4 @@
-import instance from "../lib/axios";
+import { instance } from "../lib";
 
 export const getRead = async (
   page?: number,
