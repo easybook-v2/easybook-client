@@ -5,7 +5,7 @@ import { isKakaoLoginAvailable, startKakaoLogin } from "../lib/kakaoLogin";
 
 // 카카오 로그인 버튼의 말풍선 심볼 (카카오 브랜드 가이드의 검은색 심볼)
 const KakaoSymbol = () => (
-  <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+  <svg width="14" height="14" viewBox="0 0 18 18" aria-hidden="true">
     <path
       fillRule="evenodd"
       clipRule="evenodd"
@@ -38,7 +38,7 @@ export const Header = () => {
           ) : (
             isKakaoLoginAvailable && (
               <button
-                className="flex items-center gap-2 rounded-md bg-[#FEE500] px-4 py-2.5 text-sm font-medium text-black/85"
+                className="flex items-center gap-1.5 rounded-md bg-[#FEE500] px-2.5 py-1.5 text-xs font-medium text-black/85"
                 onClick={() => startKakaoLogin()}
               >
                 <KakaoSymbol />
@@ -46,7 +46,10 @@ export const Header = () => {
               </button>
             )
           )}
-          <img src={myIcon} onClick={() => navigate("/mybooks")} />
+          {/* 내 책은 로그인한 사용자의 것이라, 로그인했을 때만 보인다 */}
+          {isLoggedIn && (
+            <img src={myIcon} onClick={() => navigate("/mybooks")} />
+          )}
         </div>
       </div>
     </header>
