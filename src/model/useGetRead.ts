@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import type { QueryClient } from "@tanstack/react-query";
 import { getRead } from "../apis/getRead";
 import type { ContentFallbackReason } from "../lib/readFallback";
 
@@ -20,6 +21,33 @@ export const readQueryKey = (
   page?: number,
   readingLevel?: number,
 ) => ["read", bookId, page, readingLevel] as const;
+
+/** 요청한 난이도 대신 원문이 왔다는 표시. 미리 읽기에서 이 응답을 캐시에 남기지 않으려고 던진다 */
+class FallbackResponseError extends Error {}
+
+/**
+ * 다음 쪽을 조용히 미리 받아 같은 캐시 키에 넣어 둔다. 쪽을 넘기면 바로 보여줄 수 있다.
+ * - 이미 받았으면 다시 요청하지 않는다. 받는 중이면 React Query 가 같은 요청으로 합친다.
+ * - 한도 초과 등으로 원문이 대신 왔으면 저장하지 않는다. 저장하면 한도가 풀려도 그 난이도를 다시 시도하지 못한다.
+ */
+export const prefetchRead = (
+  queryClient: QueryClient,
+  bookId: string,
+  page: number,
+  readingLevel: number,
+) => {
+  const queryKey = readQueryKey(bookId, page, readingLevel);
+  if (queryClient.getQueryState(queryKey)?.data !== undefined) return;
+  return queryClient.prefetchQuery<BookType>({
+    queryKey,
+    queryFn: async () => {
+      const result: BookType = await getRead(page, readingLevel, bookId);
+      if (result.fallbackReason) throw new FallbackResponseError();
+      return result;
+    },
+    retry: false,
+  });
+};
 
 export const useGetRead = (
   page?: number,

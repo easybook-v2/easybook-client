@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { useQueryClient } from "@tanstack/react-query";
-import { readQueryKey, useGetRead } from "../model/useGetRead";
+import { prefetchRead, readQueryKey, useGetRead } from "../model/useGetRead";
 import type { BookType } from "../model/useGetRead";
 import { useGetBook } from "../model/useGetBook";
 import {
@@ -33,6 +33,8 @@ import {
 // 변환이 이 시간보다 오래 걸릴 때만 "변환 중" 안내를 보여준다 (저장된 글은 금방 떠서 깜빡이지 않게)
 const CONVERTING_HINT_DELAY_MS = 800;
 const CONVERTING_HINT = "쉬운 글로 바꾸는 중이에요. 잠시만 기다려 주세요.";
+// 한 쪽에 이만큼 머물면 다음 쪽을 미리 받는다
+const PREFETCH_DELAY_MS = 1500;
 
 export default function Read() {
   const { id, page } = useParams<{ id: string; page: string }>();
@@ -101,6 +103,21 @@ export default function Read() {
   useEffect(() => {
     if (currentPage !== undefined) recordReadingPage(Number(id), currentPage);
   }, [id, currentPage]);
+
+  // 지금 쪽이 정상으로 떠서 잠시 머물렀다면 다음 쪽을 미리 받아 둔다 (넘길 때 스켈레톤 없이 바로 보이게).
+  // 슬라이더를 넘기거나 쪽을 빠르게 넘기는 동안에는 AI 변환 한도를 쓰지 않도록, 머무는 동안만 기다렸다 요청한다
+  const totalPage = data?.totalPage;
+  const isCurrentFallback = Boolean(data?.fallbackReason);
+  useEffect(() => {
+    if (!id || currentPage === undefined || !totalPage || isCurrentFallback)
+      return;
+    if (currentPage >= totalPage) return;
+    const timer = setTimeout(
+      () => prefetchRead(queryClient, id, currentPage + 1, level),
+      PREFETCH_DELAY_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [id, currentPage, totalPage, isCurrentFallback, level, queryClient]);
 
   // 마지막 장의 본문 끝까지 내려가면 "다 읽음". 그 쪽에서는 100% 로 보여준다
   const [finishedPage, setFinishedPage] = useState<number | null>(null);
