@@ -12,10 +12,17 @@ export interface IKakaoLoginResponse {
   user: IAuthUser;
 }
 
+// 서버가 잠들어 있으면 깨어나는 데 1분 넘게 걸릴 수 있어, 기본(60초)보다 오래 기다린다
+const LOGIN_TIMEOUT_MS = 120000;
+
 export const postKakaoLogin = async (
   code: string,
   redirectUri: string,
 ): Promise<IKakaoLoginResponse> => {
-  const res = await instance.post("/auth/kakao", { code, redirectUri });
+  const res = await instance.post(
+    "/auth/kakao",
+    { code, redirectUri },
+    { timeout: LOGIN_TIMEOUT_MS },
+  );
   return res.data;
 };

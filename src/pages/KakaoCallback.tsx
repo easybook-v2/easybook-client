@@ -1,20 +1,44 @@
 import { useNavigate } from "react-router";
-import { useKakaoLoginCallback } from "../hooks";
+import { useDelayedFlag, useKakaoLoginCallback } from "../hooks";
 
-// 카카오 로그인 뒤 돌아오는 화면. 처리는 useKakaoLoginCallback 이 하고, 여기서는 실패했을 때의 안내만 그린다.
+// 로그인이 이 시간보다 오래 걸릴 때만 안내를 보여준다 (금방 끝나면 깜빡이지 않게)
+const SHOW_HINT_DELAY_MS = 800;
+// 서버가 잠들어 있을 때를 알려 주는 시간
+const SHOW_SLOW_HINT_DELAY_MS = 4000;
+
+// 카카오 로그인 뒤 돌아오는 화면. 처리는 useKakaoLoginCallback 이 하고, 여기서는 기다리는 동안의 안내와 실패했을 때의 안내만 그린다.
 export const KakaoCallback = () => {
   const navigate = useNavigate();
   const { failureMessage } = useKakaoLoginCallback();
 
-  // 처리가 끝나면 곧바로 원래 화면(자체 스켈레톤이 있다)으로 넘어가므로, 스피너 없이 빈 화면만 둔다
-  if (!failureMessage) {
+  const isWaiting = !failureMessage;
+  const showHint = useDelayedFlag(isWaiting, SHOW_HINT_DELAY_MS);
+  const showSlowHint = useDelayedFlag(isWaiting, SHOW_SLOW_HINT_DELAY_MS);
+
+  if (isWaiting) {
     return (
       <div
         role="status"
         aria-busy="true"
         aria-label="로그인하는 중"
-        className="min-h-dvh bg-white"
-      />
+        className="flex min-h-dvh flex-col items-center justify-center gap-4 bg-white px-6 text-center"
+      >
+        {showHint && (
+          <>
+            <div
+              className="h-8 w-8 animate-spin rounded-full border-4 border-gray-200 border-t-[#5eb5a8]"
+              aria-hidden="true"
+            />
+            <p className="text-gray-700">로그인하는 중이에요.</p>
+            {showSlowHint && (
+              <p className="text-sm text-gray-500">
+                서버가 잠들어 있으면 최대 1~2분 걸릴 수 있어요. 잠시만 기다려
+                주세요.
+              </p>
+            )}
+          </>
+        )}
+      </div>
     );
   }
 
