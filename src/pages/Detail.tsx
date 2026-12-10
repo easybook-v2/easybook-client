@@ -8,10 +8,10 @@ import {
   Skeleton,
   SkeletonText,
   Spinner,
+  Button,
 } from "../components";
 import { bookWordsQueryOptions } from "../hooks";
-import { useGetBook } from "../model/useGetBook";
-import Button from "../components/Button";
+import { useGetBook } from "../model";
 import { noImgIcon } from "../assets";
 
 export default function Detail() {

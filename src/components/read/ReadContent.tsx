@@ -1,7 +1,7 @@
 import { memo, useEffect, useRef } from "react";
 import { useScrollDirection } from "../../hooks";
 import type { ScrollDirection } from "../../hooks";
-import { Skeleton } from "../feedback/Skeleton";
+import { Skeleton } from "../feedback";
 
 // 본문이 오기 전에 글 단락처럼 보이게 하는 줄 수 (글자 크기는 아래 본문과 같은 행간으로 맞춘다)
 const SKELETON_LINES = 9;

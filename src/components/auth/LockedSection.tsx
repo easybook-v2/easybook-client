@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { startKakaoLogin } from "../../lib/kakaoLogin";
+import { startKakaoLogin } from "../../lib";
 import { LockBadge } from "./LockBadge";
 
 interface LockedSectionProps {

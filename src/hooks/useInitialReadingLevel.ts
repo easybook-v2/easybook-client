@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { useGetBook } from "../model/useGetBook";
+import { useGetBook } from "../model";
 import {
   DEFAULT_READING_LEVEL,
   getSavedReadingLevel,
   isValidReadingLevel,
-} from "../lib/readingLevel";
+} from "../lib";
 import { useAuth } from "./useAuth";
 
 /**

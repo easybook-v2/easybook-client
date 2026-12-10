@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Skeleton } from "../feedback/Skeleton";
+import { Skeleton } from "../feedback";
 
 interface BookCoverProps {
   /**

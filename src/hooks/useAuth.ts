@@ -1,12 +1,12 @@
 import { useCallback, useSyncExternalStore } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { getMe } from "../apis/getMe";
+import { getMe } from "../apis";
 import {
   clearAccessToken,
   getAccessToken,
   subscribeAccessToken,
-} from "../lib/auth";
-import { isKakaoLoginAvailable } from "../lib/kakaoLogin";
+  isKakaoLoginAvailable,
+} from "../lib";
 
 const ME_STALE_TIME_MS = 5 * 60 * 1000;
 

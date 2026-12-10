@@ -10,9 +10,8 @@ import {
   ShelfHeader,
 } from "../components";
 import { categories } from "../constants";
-import { useAuth } from "../hooks/useAuth";
-import { useGetAllBooks } from "../hooks/useGetAllBooks";
-import { filterBooks } from "../lib/filterBooks";
+import { useAuth, useGetAllBooks } from "../hooks";
+import { filterBooks } from "../lib";
 
 export const Main = () => {
   const { data, error, isPending } = useGetAllBooks();

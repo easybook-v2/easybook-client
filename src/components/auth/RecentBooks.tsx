@@ -1,8 +1,7 @@
 import { noImgIcon } from "../../assets";
-import { useGetAllBooks } from "../../hooks/useGetAllBooks";
-import { useReadingHistory } from "../../hooks/useReadingHistory";
-import { getReadingPercent } from "../../lib/readingPercent";
-import { BookCover } from "../main/BookCover";
+import { useGetAllBooks, useReadingHistory } from "../../hooks";
+import { getReadingPercent } from "../../lib";
+import { BookCover } from "../main";
 
 // 메뉴 안에 보이는 책 수. 전체는 내 책 페이지에서 본다
 const RECENT_BOOK_LIMIT = 2;

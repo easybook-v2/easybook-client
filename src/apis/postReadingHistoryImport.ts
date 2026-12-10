@@ -1,6 +1,4 @@
-import instance from "../lib/axios";
-import { chunk } from "../lib/chunk";
-import type { ILegacyReadingRecord } from "../lib/legacyReadingHistory";
+import { instance, chunk, type ILegacyReadingRecord } from "../lib";
 
 // 서버가 한 번에 받는 최대 개수
 export const MAX_IMPORT_RECORDS = 200;

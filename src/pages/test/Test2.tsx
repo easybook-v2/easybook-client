@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
-import type { IAssessmentResult } from "../../apis/postWordAssessment";
-import Button from "../../components/Button";
+import type { IAssessmentResult } from "../../apis";
+import { Button } from "../../components";
 
 const LEVEL_COUNT = 5;
 const LEVELS = Array.from({ length: LEVEL_COUNT }, (_, i) => i + 1);

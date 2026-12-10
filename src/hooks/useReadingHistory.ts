@@ -1,5 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
-import { getReadingHistory, type IReadingRecord } from "../apis/getReadingHistory";
+import { getReadingHistory, type IReadingRecord } from "../apis";
 import { useAccessToken } from "./useAuth";
 
 // 읽은 기록 캐시를 한꺼번에 무효화할 때 쓰는 키 앞부분

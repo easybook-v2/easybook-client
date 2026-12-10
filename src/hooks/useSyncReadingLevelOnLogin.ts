@@ -3,7 +3,7 @@ import {
   getSavedReadingLevel,
   isValidReadingLevel,
   saveReadingLevel,
-} from "../lib/readingLevel";
+} from "../lib";
 import { useAuth } from "./useAuth";
 import { useSaveReadingLevel } from "./useSaveReadingLevel";
 

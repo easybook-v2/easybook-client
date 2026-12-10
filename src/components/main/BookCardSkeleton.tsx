@@ -1,4 +1,4 @@
-import { Skeleton } from "../feedback/Skeleton";
+import { Skeleton } from "../feedback";
 
 interface BookCardSkeletonProps {
   /** 카드 폭 등 배치는 쓰는 쪽에서 정한다 (캐러셀: 카드 폭, 그리드: 칸 크기) */

@@ -1,6 +1,6 @@
 import { memo, useCallback, useEffect, useRef, useState } from "react";
 import type { CSSProperties, KeyboardEvent } from "react";
-import { MAX_READING_LEVEL, MIN_READING_LEVEL } from "../../lib/readingLevel";
+import { MAX_READING_LEVEL, MIN_READING_LEVEL } from "../../lib";
 
 interface LevelSliderProps {
   value: number;

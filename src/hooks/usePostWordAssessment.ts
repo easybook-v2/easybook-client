@@ -1,6 +1,5 @@
 import { useMutation } from "@tanstack/react-query";
-import { postWordAssessment } from "../apis/postWordAssessment";
-import type { IWordAssessmentRequest } from "../apis/postWordAssessment";
+import { postWordAssessment, type IWordAssessmentRequest } from "../apis";
 import { useNavigate } from "react-router-dom";
 import { useSaveReadingLevel } from "./useSaveReadingLevel";
 
