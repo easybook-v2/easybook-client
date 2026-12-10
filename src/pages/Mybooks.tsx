@@ -1,4 +1,3 @@
-import { useState } from "react";
 import { useNavigate } from "react-router";
 import { noImgIcon } from "../assets";
 import {
@@ -7,12 +6,10 @@ import {
   PageTopBar,
   ProgressBar,
 } from "../components";
+import type { IReadingRecord } from "../apis/getReadingHistory";
 import { useGetAllBooks } from "../hooks/useGetAllBooks";
-import {
-  getReadingHistory,
-  getReadingPercent,
-  type IReadingRecord,
-} from "../lib/readingHistory";
+import { useReadingHistory } from "../hooks/useReadingHistory";
+import { getReadingPercent } from "../lib/readingPercent";
 
 // 2026.12.09 처럼 점으로 구분하고 월/일은 두 자리로 맞춘다
 const formatDate = (isoDate: string) => {
@@ -31,8 +28,12 @@ export const MyBooks = () => {
   const allBooks = data || [];
   const navigate = useNavigate();
 
-  // 읽기 시작한 책을 최근 순으로. 책 목록에 없는 기록은 건너뛴다
-  const [history] = useState(getReadingHistory);
+  // 서버에 남은 읽은 기록을 최근에 읽기 시작한 책부터. 책 목록에 없는 기록은 건너뛴다
+  const {
+    data: history = [],
+    error: historyError,
+    isLoading: isHistoryLoading,
+  } = useReadingHistory();
   const readBooks = history.flatMap((record) => {
     const book = allBooks.find((item) => item.id === record.bookId);
     return book ? [{ book, record }] : [];
@@ -43,9 +44,10 @@ export const MyBooks = () => {
     return url.startsWith("http://") || url.startsWith("https://");
   };
 
-  if (isPending) return <LoadingContent />;
+  if (isPending || isHistoryLoading) return <LoadingContent />;
 
-  if (error) return <ErrorContent error={error} />;
+  const loadError = error ?? historyError;
+  if (loadError) return <ErrorContent error={loadError} />;
 
   return (
     <div className="min-h-[calc(100dvh-var(--header-height))] bg-white">

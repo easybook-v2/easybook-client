@@ -1,10 +1,7 @@
-import { useState } from "react";
 import { noImgIcon } from "../../assets";
 import { useGetAllBooks } from "../../hooks/useGetAllBooks";
-import {
-  getReadingHistory,
-  getReadingPercent,
-} from "../../lib/readingHistory";
+import { useReadingHistory } from "../../hooks/useReadingHistory";
+import { getReadingPercent } from "../../lib/readingPercent";
 import { BookCover } from "../main/BookCover";
 
 // 메뉴 안에 보이는 책 수. 전체는 내 책 페이지에서 본다
@@ -14,12 +11,26 @@ interface RecentBooksProps {
   onSelectBook: (bookId: number) => void;
 }
 
-// 최근에 읽기 시작한 책 몇 권. 메뉴를 열 때마다 새로 만들어져 최신 기록을 보여준다
+// 서버에 남은 읽은 기록 중 최근에 읽기 시작한 책 몇 권
 export const RecentBooks = ({ onSelectBook }: RecentBooksProps) => {
   const { data: books } = useGetAllBooks();
-  const [history] = useState(getReadingHistory);
+  const { data: history, isError, refetch } = useReadingHistory();
 
-  if (!books) return <p className="text-xs text-gray-400">불러오는 중…</p>;
+  if (isError) {
+    return (
+      <button
+        type="button"
+        className="text-xs text-gray-500 underline"
+        onClick={() => refetch()}
+      >
+        기록을 불러오지 못했어요. 다시 시도
+      </button>
+    );
+  }
+
+  if (!books || !history) {
+    return <p className="text-xs text-gray-400">불러오는 중…</p>;
+  }
 
   // 책 목록에 없는 기록은 건너뛴다
   const recent = history

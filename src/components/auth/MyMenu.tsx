@@ -1,8 +1,8 @@
 import { useCallback, useRef, useState } from "react";
 import { useNavigate } from "react-router";
-import { myIcon } from "../../assets";
 import { useDismiss } from "../../hooks/useDismiss";
 import { LogoutIcon } from "./LogoutIcon";
+import { MyIcon } from "./MyIcon";
 import { RecentBooks } from "./RecentBooks";
 import { UserName } from "./UserName";
 
@@ -38,10 +38,13 @@ export const MyMenu = ({ nickname, onLogout }: MyMenuProps) => {
         aria-label="내 메뉴"
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        className="flex items-center"
+        // 열려 있는 동안은 로고 색으로 물들고 살짝 커진다
+        className={`flex items-center transition-[color,scale] duration-300 ease-out motion-reduce:transition-none ${
+          isOpen ? "scale-110 text-brand" : "text-[#8E9191]"
+        }`}
         onClick={() => setIsOpen((open) => !open)}
       >
-        <img src={myIcon} alt="" />
+        <MyIcon />
       </button>
 
       {isOpen && (

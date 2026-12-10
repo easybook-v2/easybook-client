@@ -10,12 +10,16 @@ import { isKakaoLoginAvailable } from "../lib/kakaoLogin";
 
 const ME_STALE_TIME_MS = 5 * 60 * 1000;
 
+// 저장된 로그인 토큰. 로그인하거나 로그아웃하면 바뀐다. 사용자별로 캐시를 나눌 때 키로도 쓴다
+export const useAccessToken = () =>
+  useSyncExternalStore(subscribeAccessToken, getAccessToken);
+
 /**
  * 로그인 상태. 토큰이 있으면 로그인한 것으로 보고, 내 정보(닉네임)는 서버에서 가져온다.
  * 토큰이 만료됐거나 잘못되면 서버가 401 을 주고, 그때 axios 가 토큰을 지워서 로그아웃 상태가 된다.
  */
 export const useAuth = () => {
-  const token = useSyncExternalStore(subscribeAccessToken, getAccessToken);
+  const token = useAccessToken();
 
   const { data: user } = useQuery({
     queryKey: ["me", token],
