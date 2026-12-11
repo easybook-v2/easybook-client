@@ -10,3 +10,4 @@ export * from "./readFallback";
 export * from "./readingLevel";
 export * from "./readingPercent";
 export * from "./warmUp";
+export * from "./clipboard";
