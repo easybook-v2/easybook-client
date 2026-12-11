@@ -15,3 +15,4 @@ export * from "./useSaveReadingLevel";
 export * from "./useScrollDirection";
 export * from "./useSyncReadingLevelOnLogin";
 export * from "./useToast";
+export * from "./useMediaQuery";

@@ -6,3 +6,4 @@ export * from "./Main";
 export { default as Detail } from "./Detail";
 export { default as Read } from "./Read";
 export * from "./test";
+export * from "./MobileOnly";
